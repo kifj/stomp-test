@@ -140,7 +140,8 @@ public class QuoteResource {
     @Timed
     @Bulkhead(value = 5)
     public void getQuotes(
-            @Parameter(description = "Stock symbols", example = "[\"GOOG\"]") @QueryParam("key") @MDCKey(MDC_KEY) List<String> keys,
+            @Parameter(description = "Stock symbols", example = "[\"GOOG\"]")
+            @QueryParam("key") @MDCKey(MDC_KEY) List<String> keys,
             @Suspended AsyncResponse response) {
         var baseUriBuilder = uriInfo.getBaseUriBuilder();
         withTimeoutHandler(response).execute(() -> {

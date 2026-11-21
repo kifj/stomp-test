@@ -2,7 +2,7 @@
 <arquillian xmlns="http://jboss.org/schema/arquillian" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
             xsi:schemaLocation="
         http://jboss.org/schema/arquillian
-        http://www.jboss.org/schema/arquillian/arquillian_1_0.xsd">
+        https://www.jboss.org/schema/arquillian/arquillian_1_0.xsd">
     <container qualifier="remote" default="false">
         <protocol type="Servlet 5.0"/>
         <configuration>

@@ -66,7 +66,7 @@ public class TestContainersExtension implements LoadableExtension {
     }
 
     private Optional<ArquillianTestContainers> findArquillianTestContainers() {
-        try (ScanResult scanResult = (new ClassGraph()).acceptPackages(new String[]{PACKAGE_NAME}).enableAnnotationInfo().scan()) {
+        try (ScanResult scanResult = (new ClassGraph()).acceptPackages(PACKAGE_NAME).enableAnnotationInfo().scan()) {
             var classes = scanResult.getClassesWithAnnotation(ContainerDefinition.class.getName()).loadClasses();
             if (classes.isEmpty()) {
                 return Optional.empty();

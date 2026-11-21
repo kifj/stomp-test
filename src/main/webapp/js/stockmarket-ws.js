@@ -49,13 +49,13 @@ Client.prototype.connect = function() {
 		$('#button_disconnect').fadeIn();
 		$('#l_share').removeAttr('disabled');
   	};
-  	connection.onclose = function(event) {
+  	connection.onclose = function(e) {
 	  caller.disconnect(true);  	
   	};
   	connection.onmessage = function(e){
   		caller.onmessage(JSON.parse(e.data));
   	};
-  	connection.onerror = function(event) {
+  	connection.onerror = function(e) {
   		caller.errorStatusOn("Operation not successful.")
   	};
   	this.connection = connection;
@@ -104,7 +104,7 @@ Client.prototype.onmessage = function(message) {
 	let id;
 	if (event) {
 		id = "key_" + event.key.replace('.', '');
-		if (event.action == 'UNSUBSCRIBE') {
+		if (event.action === 'UNSUBSCRIBE') {
 			$("#" + id).remove();
 		}
 		if (this.debug) {

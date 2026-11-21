@@ -108,7 +108,7 @@ public class ContainerTest {
     }
 
     static GenericContainer<?> createOtelContainer() {
-        return new GenericContainer<>(DockerImageName.parse("otel/opentelemetry-collector-contrib:0.148.0"))
+        return new GenericContainer<>(DockerImageName.parse("otel/opentelemetry-collector-contrib:0.156.0"))
                 .withNetwork(NETWORK)
                 .withExposedPorts(4318)
                 .waitingFor(Wait.forHttp("/").forStatusCode(NOT_FOUND.getStatusCode()))
