@@ -154,11 +154,8 @@ public class ContainerTest {
 
     @Test
     void testAddShare() {
-        var share = new Share();
-        var key = "MSFT";
-        var name = "Microsoft Corporation";
-        share.setKey(key);
-        share.setName(name);
+        var share = new Share("MSFT");        
+        share.setName("Microsoft Corporation");
 
         try (var response = client.target(baseUrl).path(PATH_SHARES).request()
                 .header(HEADER_CORRELATION_ID, UUID.randomUUID().toString()).post(Entity.entity(share, APPLICATION_JSON))) {
