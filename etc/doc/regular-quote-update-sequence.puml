@@ -1,0 +1,38 @@
+@startuml
+title Regular quote updates
+
+actor User
+
+participant "Client\n(stockmarket-ws.js)" as Client
+participant "ShareSubscriptionWebSocketServerEndpoint" as Endpoint
+participant "QuoteUpdater" as QuoteUpdater
+participant "ShareSubscription" as Subscription
+participant "QuoteRetriever" as Retriever
+participant "QuickQuoteService" as QuoteService
+participant "CNBC quote service" as CNBC
+
+database "PostgreSQL" as Database
+queue "Kafka\n(stocks topic)" as Kafka
+
+... Every minute (when scheduling is enabled) ...
+QuoteUpdater -> Subscription: list()
+Subscription -> Database: Load subscribed shares
+Database --> Subscription: Shares
+Subscription --> QuoteUpdater: Shares
+
+QuoteUpdater -> Retriever: retrieveQuotes()
+Retriever -> QuoteService: retrieve()
+QuoteService -> CNBC: GET /quote.htm
+CNBC --> QuoteService: Quote data
+QuoteService --> Retriever: QuickQuoteResult
+Retriever --> QuoteUpdater: Valid converted quotes
+
+loop For each valid quote
+    QuoteUpdater -> QuoteUpdater: Serialize quote as JSON
+    QuoteUpdater -> Kafka: Publish quote
+    Kafka -> Endpoint: from-kafka message
+    Endpoint -> Client: Broadcast quote over WebSocket
+    Client -> Client: Update quote row
+    Client --> User: Display latest price
+end
+@enduml

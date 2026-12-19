@@ -1,5 +1,6 @@
 package x1.stomp.test;
 
+import org.jspecify.annotations.NonNull;
 import org.junit.jupiter.api.extension.AfterEachCallback;
 import org.junit.jupiter.api.extension.BeforeEachCallback;
 import org.junit.jupiter.api.extension.ExtensionContext;
@@ -12,7 +13,7 @@ public class WebsocketExtension implements TestInstancePostProcessor, BeforeEach
   private String baseUrl;
 
   @Override
-  public void postProcessTestInstance(Object testInstance, ExtensionContext context) {
+  public void postProcessTestInstance(@NonNull Object testInstance, @NonNull ExtensionContext context) {
     if (testInstance instanceof WebSocketTest webSocketTest) {
       var host = webSocketTest.getHost();
       var port = 8080 + webSocketTest.getPortOffset();

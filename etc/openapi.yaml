@@ -144,34 +144,7 @@ components:
           readOnly: true
           type: array
           items:
-            description: HTTP Link
-            type: object
-            properties:
-              href:
-                type: string
-                description: the link target as a URI-Reference
-                examples:
-                - https://microsoft.com
-              rel:
-                type: string
-                description: The relation type of a link
-                examples:
-                - self
-              title:
-                type: string
-                description: used to label the destination of a link such that it
-                  can be used as a human-readable identifier
-              type:
-                type: string
-                description: a hint indicating what the media type of the result of
-                  dereferencing the link should be
-                examples:
-                - text/html
-              method:
-                type: string
-                description: HTTP method
-                examples:
-                - get
+            $ref: "#/components/schemas/link"
           xml:
             name: link
     quotes:
@@ -218,34 +191,7 @@ components:
           readOnly: true
           type: array
           items:
-            description: HTTP Link
-            type: object
-            properties:
-              href:
-                type: string
-                description: the link target as a URI-Reference
-                examples:
-                - https://microsoft.com
-              rel:
-                type: string
-                description: The relation type of a link
-                examples:
-                - self
-              title:
-                type: string
-                description: used to label the destination of a link such that it
-                  can be used as a human-readable identifier
-              type:
-                type: string
-                description: a hint indicating what the media type of the result of
-                  dereferencing the link should be
-                examples:
-                - text/html
-              method:
-                type: string
-                description: HTTP method
-                examples:
-                - get
+            $ref: "#/components/schemas/link"
           xml:
             name: link
     shares:
@@ -273,6 +219,7 @@ paths:
         "200":
           description: The root resource
           content:
+            text/html: {}
             application/json:
               schema:
                 $ref: "#/components/schemas/index"
@@ -501,6 +448,8 @@ paths:
       responses:
         "200":
           description: OK
+          content:
+            '*/*': {}
 info:
   title: Stomp Test
   version: "1.10"

@@ -1,0 +1,35 @@
+@startuml
+title Subscribe to a share and receive its quote
+
+actor User
+
+participant "Client\n(stockmarket-ws.js)" as Client
+participant "ShareSubscriptionWebSocketServerEndpoint" as Endpoint
+participant "QuoteRetriever" as Retriever
+participant "QuickQuoteService" as QuoteService
+participant "CNBC quote service" as CNBC
+participant "SubscriptionEventListener" as EventListener
+participant "ShareSubscription" as Subscription
+
+database "PostgreSQL" as Database
+
+User -> Client: Enter symbol and select Subscribe
+Client -> Endpoint: WebSocket SUBSCRIBE command\n{action, key}
+Endpoint -> Retriever: retrieveQuote()
+Retriever -> QuoteService: retrieve(symbol, "json")
+QuoteService -> CNBC: GET /quote.htm
+CNBC --> QuoteService: Quote data
+QuoteService --> Retriever: QuickQuoteResult
+Retriever --> Endpoint: Quote
+
+opt Quote is valid
+    Endpoint -> Subscription: subscribe()
+    Subscription -> Database: Persist Share
+    Database --> Subscription: Persisted
+    Subscription -> EventListener: SubscriptionEvent(SUBSCRIBE, key)
+    EventListener --> Client: Subscription event
+    Subscription --> Endpoint: Share
+    Endpoint --> Client: JSON Quote over WebSocket
+    Client --> User: Display symbol, name, price and currency
+end
+@enduml

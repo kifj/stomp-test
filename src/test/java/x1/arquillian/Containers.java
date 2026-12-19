@@ -30,13 +30,13 @@ public final class Containers implements ArquillianTestContainers {
             .dependsOn(database).dependsOn(etcd).withNetwork(network).withEnv("wildfly-testcontainers.properties");
 
     @SuppressWarnings("resource")
-    private final KafkaContainer kafka = new KafkaContainer("apache/kafka-native:3.9.2")
+    private final KafkaContainer kafka = new KafkaContainer("apache/kafka-native:4.4.0")
                 .withNetwork(network)
                 //.withLogConsumer(new Slf4jLogConsumer(LOGGER))
                 .withNetworkAliases("kafka")
                 .withListener("kafka:19092");
 
-    private final GenericContainer<?> otel =  new GenericContainer<>(DockerImageName.parse("otel/opentelemetry-collector-contrib:0.148.0"))
+    private final GenericContainer<?> otel =  new GenericContainer<>(DockerImageName.parse("otel/opentelemetry-collector-contrib:0.156.0"))
             .withNetwork(network).withNetworkAliases("otel");
 
     public static boolean isRemoteArquillian() {

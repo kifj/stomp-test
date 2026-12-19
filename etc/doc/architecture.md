@@ -76,6 +76,10 @@ A client requests one quote or a set of quotes through `/rest/quotes`. The resou
 
 A WebSocket client connects to `/ws/stocks` and sends commands over the connection. Quote updates from Kafka are broadcast to active WebSocket sessions, while successful subscription changes are sent as subscription events.
 
+The main UI subscription flow, including its initial quote lookup and WebSocket response, is shown in the [share subscription sequence diagram](share-subscription-sequence.puml).
+
+The scheduled refresh and delivery of subsequent quotes is shown in the [regular quote update sequence diagram](regular-quote-update-sequence.puml).
+
 ## Interfaces and Destinations
 
 | Interface | Address or destination | Purpose |

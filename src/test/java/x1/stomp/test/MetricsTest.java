@@ -6,6 +6,7 @@ import static x1.stomp.test.ResponseAssert.assertThat;
 
 import java.util.Collection;
 import java.util.List;
+import java.util.Objects;
 
 import io.micrometer.core.instrument.Timer;
 import jakarta.inject.Inject;
@@ -71,11 +72,11 @@ public class MetricsTest extends AbstractIT {
         // if no endpoint is configured, Micrometer uses NoOp metrics
         Collection<Counter> counters = registry.get("rest-request-status").counters();
         assertThat(counters).isNotEmpty();
-        assertThat(counters).anyMatch(counter -> counter.getId().getTag("method").equals("listAllShares"));
+        assertThat(counters).anyMatch(counter -> Objects.requireNonNull(counter.getId().getTag("method")).equals("listAllShares"));
 
         Collection<Timer> timers = registry.get("method.timed").timers();
         assertThat(timers).isNotEmpty();
-        assertThat(timers).anyMatch(timer -> timer.getId().getTag("method").equals("listAllShares"));
+        assertThat(timers).anyMatch(timer -> Objects.requireNonNull(timer.getId().getTag("method")).equals("listAllShares"));
 
     }
 

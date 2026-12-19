@@ -72,7 +72,7 @@ public class ContainerTest {
         } catch (IOException e) {
             throw new IllegalStateException(e);
         }
-        return new PostgreSQLContainer("postgres:17-alpine").withNetwork(NETWORK).withNetworkAliases("postgres").withDatabaseName("stocks").withInitScript("init.sql");
+        return new PostgreSQLContainer("postgres:18-alpine").withNetwork(NETWORK).withNetworkAliases("postgres").withDatabaseName("stocks").withInitScript("init.sql");
     }
 
     @SuppressWarnings("resource")
@@ -94,14 +94,14 @@ public class ContainerTest {
     }
 
     static KafkaContainer createKafkaContainer() {
-        return new KafkaContainer("apache/kafka-native:3.9.2")
+        return new KafkaContainer("apache/kafka-native:4.4.0")
                 .withNetwork(NETWORK)
                 .withNetworkAliases("kafka")
                 .withListener("kafka:19092");
     }
 
     static GenericContainer<?> createOtelContainer() {
-        return new GenericContainer<>(DockerImageName.parse("otel/opentelemetry-collector-contrib:0.131.1"))
+        return new GenericContainer<>(DockerImageName.parse("otel/opentelemetry-collector-contrib:0.156.0"))
                 .withNetwork(NETWORK)
                 .withExposedPorts(4318)
                 .waitingFor(Wait.forHttp("/").forStatusCode(NOT_FOUND.getStatusCode()))

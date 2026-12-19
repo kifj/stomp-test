@@ -38,17 +38,10 @@ The DDL scripts are available for PostgreSQL.
 
 	etc/create-postgresql.sql
 
-## RPM package
-
-RPM package can be built by executing
-
-	mvn -Prpm clean package
-
 ## Kubernetes resources
 
 are located in folder `etc/k8s`. The scripts for the certificates require `cfssl`. 
 
 ## OpenAPI and manual testing
 
-In Wildfly the OpenAPI spec can be loaded under the `/openapi` URL.
-Swagger-UI is located under the application root URL `/stomp-test-v1.10/swagger-ui`.
+In Wildfly the OpenAPI spec can be loaded under the `/openapi` URL or from `etc/openapi.yaml`. Swagger-UI is located under the application root URL `/stomp-test-v1.10/swagger-ui`.

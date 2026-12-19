@@ -2,8 +2,8 @@
 <arquillian xmlns="http://jboss.org/schema/arquillian" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
   xsi:schemaLocation="
         http://jboss.org/schema/arquillian
-        http://www.jboss.org/schema/arquillian/arquillian_1_0.xsd">
-  <container qualifier="remote" default="false">
+        https://www.jboss.org/schema/arquillian/arquillian_1_0.xsd">
+  <container qualifier="remote">
     <protocol type="Servlet 5.0" />
     <configuration>
       <property name="managementAddress">${jboss.managementAddress:localhost}</property>
@@ -16,7 +16,7 @@
     </configuration>
   </container>
 
-  <container qualifier="managed" default="false">
+  <container qualifier="managed">
     <protocol type="Servlet 5.0" />
     <configuration>
       <property name="allowConnectingToRunningServer">true</property>
